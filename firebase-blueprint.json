@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A player in the military tycoon game",
+      "type": "object",
+      "properties": {
+        "telegramId": { "type": "string" },
+        "username": { "type": "string" },
+        "money": { "type": "number" },
+        "manpower": { "type": "number" },
+        "ranks": {
+          "type": "object",
+          "properties": {
+            "recruits": { "type": "number" },
+            "sergeants": { "type": "number" },
+            "officers": { "type": "number" }
+          }
+        },
+        "equipment": {
+          "type": "object",
+          "properties": {
+            "rifles": { "type": "number" },
+            "trucks": { "type": "number" },
+            "drones_fpv": { "type": "number" },
+            "drones_recon": { "type": "number" },
+            "apcs": { "type": "number" },
+            "tanks": { "type": "number" },
+            "helicopters": { "type": "number" }
+          }
+        },
+        "lastUpdate": { "type": "number" },
+        "totalIncome": { "type": "number" }
+      },
+      "required": ["telegramId", "money"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and game state"
+    }
+  }
+}

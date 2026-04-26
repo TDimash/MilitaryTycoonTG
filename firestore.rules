@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['telegramId', 'money', 'manpower', 'ranks', 'equipment', 'lastUpdate', 'totalIncome'])
+        && data.telegramId is string
+        && data.money is number
+        && data.manpower is number
+        && data.ranks is map
+        && data.equipment is map;
+    }
+
+    match /users/{userId} {
+      // Allowing access based on document ID for development flexibility
+      allow get: if true;
+      allow create, update: if isValidUser(request.resource.data) && request.resource.data.telegramId == userId;
+    }
+  }
+}
